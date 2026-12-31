@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SÛR-FONCIER BÉNIN — La transparence foncière commence par une information traçable</title>
+<meta name="description" content="Plateforme privée de gestion documentaire et de traçabilité foncière au Bénin.">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        forest: { DEFAULT: "#123B35", dark: "#0C2A26", light: "#1D4F47" },
+        gold: { DEFAULT: "#C6A45B", light: "#D9BC7F", dark: "#A8873F" },
+        slateink: "#263746",
+        mist: "#F5F7F6",
+        fog: "#E8ECEA",
+      },
+      borderRadius: { card: "10px" },
+      boxShadow: { card: "0 1px 3px rgba(18,59,53,0.08)" },
+    }
+  }
+}
+</script>
+<style>
+  body { font-family: 'Inter', system-ui, sans-serif; }
+  .view { display: none; }
+  .view.active { display: block; }
+</style>
+</head>
+<body class="bg-mist text-slateink antialiased">
+
+<!-- ============ NAVIGATION ============ -->
+<header class="bg-forest text-white sticky top-0 z-50 shadow-card">
+  <div class="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
+    <a href="#" onclick="showView('home');return false" class="text-lg font-bold tracking-wide">
+      SÛR-FONCIER <span class="text-gold">BÉNIN</span>
+    </a>
+    <nav class="hidden md:flex gap-6 text-sm opacity-90">
+      <a href="#" onclick="showView('home');return false" class="hover:text-gold">Accueil</a>
+      <a href="#" onclick="showView('fonctionnement');return false" class="hover:text-gold">Fonctionnement</a>
+      <a href="#" onclick="showView('services');return false" class="hover:text-gold">Services</a>
+      <a href="#" onclick="showView('pros');return false" class="hover:text-gold">Professionnels</a>
+      <a href="#" onclick="showView('verify');return false" class="hover:text-gold">Vérification QR</a>
+      <a href="#" onclick="showView('apropos');return false" class="hover:text-gold">À propos</a>
+      <a href="#" onclick="showView('contact');return false" class="hover:text-gold">Contact</a>
+    </nav>
+    <div class="flex gap-2">
+      <button onclick="showView('login')" class="px-4 py-2 text-sm rounded-card hover:bg-forest-light">Connexion</button>
+      <button onclick="showView('register')" class="px-4 py-2 text-sm rounded-card bg-gold text-forest font-semibold hover:bg-gold-dark">Créer un compte</button>
+    </div>
+  </div>
+  <!-- Menu mobile -->
+  <div class="md:hidden px-6 pb-3 flex flex-wrap gap-4 text-sm">
+    <a href="#" onclick="showView('fonctionnement');return false">Fonctionnement</a>
+    <a href="#" onclick="showView('services');return false">Services</a>
+    <a href="#" onclick="showView('verify');return false">Vérification QR</a>
+    <a href="#" onclick="showView('contact');return false">Contact</a>
+  </div>
+</header>
+
+<!-- ============ VUE : ACCUEIL ============ -->
+<main id="view-home" class="view active">
+  <section class="bg-forest text-white">
+    <div class="max-w-6xl mx-auto px-6 py-20 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-forest-light text-gold text-xs mb-6 border border-gold/30">
+        <i data-lucide="shield-check" class="w-4 h-4"></i> Plateforme de traçabilité foncière
+      </div>
+      <h1 class="text-4xl md:text-5xl font-bold leading-tight max-w-3xl mx-auto">
+        La transparence foncière commence par une information traçable.
+      </h1>
+      <p class="mt-6 max-w-2xl mx-auto text-white/80">
+        Centralisez les informations de vos parcelles, conservez les preuves de vos démarches
+        et suivez chaque intervention dans un environnement numérique sécurisé.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-4">
+        <button onclick="showView('register')" class="px-6 py-3 rounded-card bg-gold text-forest font-semibold hover:bg-gold-dark">Enregistrer ma parcelle</button>
+        <button onclick="showView('verify')" class="px-6 py-3 rounded-card border border-white/40 hover:bg-white/10">Vérifier un QR Code</button>
+      </div>
+      <!-- Illustration cartographique -->
+      <div class="mt-14 max-w-3xl mx-auto rounded-card overflow-hidden shadow-card border border-white/10">
+        <div class="bg-forest-light p-8 relative">
+          <svg viewBox="0 0 600 200" class="w-full">
+            <rect width="600" height="200" fill="#1D4F47"/>
+            <path d="M0,120 Q150,80 300,110 T600,90" stroke="#C6A45B" stroke-width="1.5" fill="none" opacity="0.5"/>
+            <rect x="60" y="40" width="90" height="60" fill="#C6A45B" opacity="0.25" stroke="#C6A45B"/>
+            <rect x="200" y="60" width="70" height="80" fill="#263746" opacity="0.6" stroke="#C6A45B"/>
+            <rect x="330" y="30" width="110" height="70" fill="#C6A45B" opacity="0.15" stroke="#C6A45B"/>
+            <rect x="480" y="100" width="80" height="60" fill="#C6A45B" opacity="0.3" stroke="#C6A45B"/>
+            <circle cx="240" cy="100" r="6" fill="#C6A45B"/>
+            <circle cx="240" cy="100" r="12" fill="none" stroke="#C6A45B" opacity="0.5"/>
+          </svg>
+          <p class="absolute bottom-3 right-4 text-[10px] text-white/50">Parcelles déclarées — localisation illustrative</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-6 py-20">
+    <h2 class="text-3xl font-semibold text-forest text-center mb-4">Un dossier foncier traçable, de bout en bout</h2>
+    <p class="text-center text-slateink/60 max-w-xl mx-auto mb-12">Le passeport numérique parcellaire : identifiant interne unique, localisation, documents et historique complet.</p>
+    <div class="grid md:grid-cols-3 gap-6" id="features-grid"></div>
+  </section>
+
+  <section class="bg-white py-16">
+    <div class="max-w-4xl mx-auto px-6">
+      <h2 class="text-2xl font-semibold text-forest mb-8">Questions fréquentes</h2>
+      <div id="faq-list" class="space-y-3"></div>
+    </div>
+  </section>
+
+  <!-- Avertissement juridique -->
+  <section class="bg-fog border-t border-fog">
+    <div class="max-w-4xl mx-auto px-6 py-8 flex gap-4 items-start">
+      <i data-lucide="alert-triangle" class="w-6 h-6 text-gold-dark shrink-0 mt-0.5"></i>
+      <p class="text-sm text-slateink/80">
+        <strong>Avertissement juridique :</strong> SÛR-FONCIER est une plateforme privée de gestion
+        documentaire et de traçabilité. Elle ne délivre pas de titre foncier et ne remplace pas les
+        autorités compétentes (ANDF, services du cadastre, notariat).
+      </p>
+    </div>
+  </section>
+</main>
+
+<!-- ============ VUE : FONCTIONNEMENT ============ -->
+<main id="view-fonctionnement" class="view">
+  <section class="bg-forest text-white py-16">
+    <div class="max-w-4xl mx-auto px-6">
+      <h1 class="text-3xl font-bold">Fonctionnement de la plateforme</h1>
+      <p class="mt-3 text-white/80">Quatre étapes, un historique complet, aucune perte d'information.</p>
+    </div>
+  </section>
+  <section class="max-w-4xl mx-auto px-6 py-16 space-y-6">
+    <div class="flex gap-5 items-start bg-white rounded-card shadow-card p-6">
+      <div class="w-10 h-10 rounded-full bg-forest text-white flex items-center justify-center font-bold shrink-0">1</div>
+      <div><h3 class="font-semibold text-forest mb-1">Déclaration de la parcelle</h3>
+      <p class="text-sm text-slateink/70">Le propriétaire enregistre sa parcelle : localisation, superficie déclarée, description, déclarants et ayants droit. Un identifiant interne SFB unique est généré.</p></div>
+    </div>
+    <div class="flex gap-5 items-start bg-white rounded-card shadow-card p-6">
+      <div class="w-10 h-10 rounded-full bg-forest text-white flex items-center justify-center font-bold shrink-0">2</div>
+      <div><h3 class="font-semibold text-forest mb-1">Constitution du dossier documentaire</h3>
+      <p class="text-sm text-slateink/70">Ajout des pièces dans le coffre documentaire sécurisé. Chaque ajout, remplacement ou correction crée un événement horodaté, jamais une suppression silencieuse.</p></div>
+    </div>
+    <div class="flex gap-5 items-start bg-white rounded-card shadow-card p-6">
+      <div class="w-10 h-10 rounded-full bg-forest text-white flex items-center justify-center font-bold shrink-0">3</div>
+      <div><h3 class="font-semibold text-forest mb-1">Interventions des professionnels</h3>
+      <p class="text-sm text-slateink/70">Démarcheurs mandatés, géomètres (rapports et plans), notaires et juristes interviennent dans leur espace dédié, avec mandat traçable et statut vérifié.</p></div>
+    </div>
+    <div class="flex gap-5 items-start bg-white rounded-card shadow-card p-6">
+      <div class="w-10 h-10 rounded-full bg-gold text-forest flex items-center justify-center font-bold shrink-0">4</div>
+      <div><h3 class="font-semibold text-forest mb-1">Vérification par QR Code</h3>
+      <p class="text-sm text-slateink/70">Chaque dossier dispose d'un QR Code sécurisé. Le scan affiche uniquement les informations publiables : statut, vérifications, historique public. Aucune donnée sensible n'est exposée.</p></div>
+    </div>
+    <div class="bg-fog rounded-card p-6 text-sm text-slateink/70">
+      <strong class="text-forest">Principe fondamental :</strong> l'historique est append-only. Un événement validé ne peut jamais être supprimé ou modifié. Toute correction crée un nouvel événement qui référence le précédent, avec son motif et son auteur.
+    </div>
+  </section>
+</main>
+
+<!-- ============ VUE : SERVICES & TARIFS ============ -->
+<main id="view-services" class="view">
+  <section class="bg-forest text-white py-16">
+    <div class="max-w-6xl mx-auto px-6">
+      <h1 class="text-3xl font-bold">Services et tarification</h1>
+      <p class="mt-3 text-white/80">Tarifs indiqués à titre indicatif, modifiables par l'administration.</p>
+    </div>
+  </section>
+  <section class="max-w-6xl mx-auto px-6 py-16 grid md:grid-cols-3 gap-6" id="pricing-grid"></section>
+</main>
+
+<!-- ============ VUE : PROFESSIONNELS ============ -->
+<main id="view-pros" class="view">
+  <section class="bg-forest text-white py-16">
+    <div class="max-w-6xl mx-auto px-6">
+      <h1 class="text-3xl font-bold">Espaces professionnels</h1>
+      <p class="mt-3 text-white/80">Chaque métier dispose de permissions indépendantes et contrôlées.</p>
+    </div>
+  </section>
+  <section class="max-w-6xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-6" id="pros-grid"></section>
+</main>
+
+<!-- ============ VUE : VÉRIFICATION QR ============ -->
+<main id="view-verify" class="view">
+  <section class="max-w-2xl mx-auto px-6 py-16">
+    <h1 class="text-3xl font-semibold text-forest mb-2">Vérification par QR Code</h1>
+    <p class="text-slateink/60 text-sm mb-8">Saisissez le code figurant sous le QR Code du dossier parcellaire.</p>
+    <div class="bg-white rounded-card shadow-card p-6">
+      <form onsubmit="verifyQR(event)" class="flex flex-col sm:flex-row gap-3">
+        <input id="qr-input" placeholder="Ex : SFB-BJ-CO-000001" required
+          class="flex-1 rounded-card border border-fog px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold">
+        <button class="px-6 py-3 rounded-card bg-forest text-white font-medium hover:bg-forest-dark">Vérifier</button>
+      </form>
+      <div id="qr-result" class="mt-6 hidden">
+        <div class="border border-fog rounded-card p-5 bg-mist">
+          <div class="flex items-center gap-3 mb-4">
+            <i data-lucide="check-circle-2" class="w-8 h-8 text-forest"></i>
+            <div>
+              <p class="font-semibold text-forest" id="qr-ref"></p>
+              <p class="text-xs text-slateink/60">Dossier trouvé — consultation publique</p>
+            </div>
+          </div>
+          <table class="w-full text-sm">
+            <tbody id="qr-details" class="divide-y divide-fog"></tbody>
+          </table>
+        </div>
+        <p class="mt-4 text-xs text-slateink/50 flex gap-2">
+          <i data-lucide="lock" class="w-4 h-4"></i>
+          Les documents confidentiels, données personnelles et informations financières ne sont jamais exposés via le QR Code.
+        </p>
+      </div>
+      <p id="qr-error" class="mt-4 text-sm text-red-600 hidden"></p>
+    </div>
+  </section>
+</main>
+
+<!-- ============ VUE : À PROPOS ============ -->
+<main id="view-apropos" class="view">
+  <section class="max-w-3xl mx-auto px-6 py-16">
+    <h1 class="text-3xl font-semibold text-forest mb-6">À propos de SÛR-FONCIER BÉNIN</h1>
+    <div class="bg-white rounded-card shadow-card p-8 space-y-4 text-sm text-slateink/80 leading-relaxed">
+      <p><strong class="text-forest">SÛR-FONCIER BÉNIN</strong> est une plateforme privée de gestion documentaire et de traçabilité foncière, conçue pour les réalités administratives, juridiques et technologiques du Bénin.</p>
+      <p>Sa mission : centraliser les informations des parcelles, conserver les preuves des démarches et rendre chaque intervention traçable et vérifiable, dans un environnement numérique sécurisé.</p>
+      <p>La plateforme ne délivre aucun titre foncier, ne certifie aucune propriété et ne remplace ni l'ANDF, ni les services du cadastre, ni le notariat. Les références officielles (NUP) ne sont affichées que lorsqu'elles sont vérifiées.</p>
+      <p><strong class="text-forest">Nos principes :</strong> historique inviolable (append-only), séparation stricte des rôles, protection des données personnelles, aucune validation institutionnelle simulée.</p>
+    </div>
+  </section>
+</main>
+
+<!-- ============ VUE : CONTACT ============ -->
+<main id="view-contact" class="view">
+  <section class="max-w-2xl mx-auto px-6 py-16">
+    <h1 class="text-3xl font-semibold text-forest mb-2">Contact</h1>
+    <p class="text-slateink/60 text-sm mb-8">Une question sur la plateforme, un partenariat, une convention institutionnelle ?</p>
+    <form onsubmit="sendContact(event)" class="bg-white rounded-card shadow-card p-6 space-y-4">
+      <input placeholder="Nom complet" required class="w-full rounded-card border border-fog px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold">
+      <input type="email" placeholder="Adresse email" required class="w-full rounded-card border border-fog px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold">
+      <select class="w-full rounded-card border border-fog px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold">
+        <option>Question générale</option><option>Support technique</option><option>Partenariat / Institution</option><option>Signalement</option>
+      </select>
+      <textarea rows="4" placeholder="Votre message" required class="w-full rounded-card border border-fog px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold"></textarea>
+      <button class="w-full py-3 rounded-card bg-forest text-white font-medium hover:bg-forest-dark">Envoyer le message</button>
+      <p id="contact-ok" class="text-sm text-forest hidden">Message enregistré. Une réponse vous parviendra sous 48 h ouvrées.</p>
+    </form>
+  </section>
+</main>
+
+<!-- ============ VUE : CONNEXION ============ -->
+<main id="view-login" class="view">
+  <section class="max-w-md mx-auto px-6 py-20">
+    <div class="bg-white rounded-card shadow-card p-8">
+      <h1 class="text-2xl font-semibold text-forest mb-6">Connexion</h1>
+      <form onsubmit="fakeLogin(event)" class="space-y-4">
+        <input type="email" placeholder="Email" required class="w-full rounded-card border border-fog px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-gold">
+        <input type="password" placeholder="Mot de passe" required class="w-full rounded-card border border-fog px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-gold">
+        <select class="w-full rounded-card border border-fog px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-gold">
+          <option>Propriétaire</option><option>Acquéreur</option><option>Démarcheur / Agent immobilier</option>
+          <option>Géomètre</option><option>Notaire / Juriste</option><option>Administration</option>
+        </select>
+        <button class="w-full py-3 rounded-card bg-forest text-white font-medium hover:bg-forest-dark">Se connecter</button>
+      </form>
+      <p class="mt-4 text-xs text-slateink/50 text-center">
+        Démo — dans la version connectée, la connexion passe par Supabase Auth avec MFA obligatoire pour les comptes sensibles.
+      </p>
+      <p class="mt-4 text-sm text-center">
+        <a href="#" onclick="showView('register');return false" class="text-forest font-medium hover:underline">Pas encore de compte ? Créer un compte</a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<!-- ============ VUE : INSCRIPTION ============ -->
+<main id="view-register" class="view">
+  <section class="max-w-md mx-auto px-6 py-20">
+    <div class="bg-white rounded-card shadow-card p-8">
+      <h1 class="text-2xl font-semibold text-forest mb-6">Créer un compte</h1>
+      <form onsubmit="fakeRegister(event)" class="space-y-4">
+        <input placeholder="Nom complet" required class="w-full rounded-card border border-fog px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-gold">
+        <select class="w-full rounded-card border border-fog px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-gold">
+          <option>Propriétaire</option><option>Acquéreur</option>
+          <option>Apporteur de contacts</option><option>Agent immobilier réglementé</option>
+        </select>
+        <input type="email" placeholder="Email" required class="w-full rounded-card border border-fog px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-gold">
+        <input type="password" placeholder="Mot de passe (8 caractères min.)" minlength="8" required class="w-full rounded-card border border-fog px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-gold">
+        <p class="text-xs text-slateink/50">Les profils géomètre, notaire, institution et administration sont créés uniquement par l'administration après vérification.</p>
+        <button class="w-full py-3 rounded-card bg-forest text-white font-medium hover:bg-forest-dark">Créer mon compte</button>
+      </form>
+      <p id="register-ok" class="mt-4 text-sm text-forest hidden">Compte créé. Vérifiez votre boîte email pour confirmer votre adresse.</p>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-slateink text-white/80 text-sm">
+  <div class="max-w-6xl mx-auto px-6 py-12 grid md:grid-cols-3 gap-8">
+    <div>
+      <p class="font-bold text-white mb-2">SÛR-FONCIER BÉNIN</p>
+      <p class="text-white/60">La transparence foncière commence par une information traçable.</p>
+    </div>
+    <div>
+      <p class="font-semibold text-white mb-3">Navigation</p>
+      <ul class="space-y-2 text-white/60">
+        <li><a href="#" onclick="showView('fonctionnement');return false" class="hover:text-gold">Fonctionnement</a></li>
+        <li><a href="#" onclick="showView('services');return false" class="hover:text-gold">Services & tarifs</a></li>
+        <li><a href="#" onclick="showView('verify');return false" class="hover:text-gold">Vérification QR</a></li>
+        <li><a href="#" onclick="showView('contact');return false" class="hover:text-gold">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="font-semibold text-white mb-3">Mentions</p>
+      <p class="text-white/60">Plateforme privée — ne délivre aucun titre foncier et ne remplace pas les autorités compétentes.</p>
+    </div>
+  </div>
+  <div class="border-t border-white/10 py-4 text-center text-xs text-white/40">
+    © 2026 SÛR-FONCIER BÉNIN — Version de démonstration
+  </div>
+</footer>
+
+<script>
+/* ---------- Navigation ---------- */
+function showView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+/* ---------- Contenu dynamique ---------- */
+const features = [
+  { icon: "map-pin", title: "Passeport numérique parcellaire", desc: "Identifiant interne SFB unique, référence NUP vérifiée le cas échéant, localisation, superficie et parties déclarées." },
+  { icon: "history", title: "Historique des opérations", desc: "Création, documents, visites, rapports, interventions notariales, litiges : tout est horodaté, jamais effacé." },
+  { icon: "file-check", title: "Contrôle documentaire", desc: "Vérification des pièces par l'équipe de conformité et les professionnels habilités, avec statut documentaire visible." },
+  { icon: "users", title: "Professionnels vérifiés", desc: "Géomètres, notaires, agents immobiliers : statut vérifié, mandat traçable, permissions strictement limitées." },
+  { icon: "qr-code", title: "Vérification par QR Code", desc: "Consultation adaptée aux autorisations de chacun, sans exposition des données confidentielles." },
+  { icon: "map", title: "Cartographie et alertes", desc: "Localisation des parcelles, limites déclarées, détection indicative de chevauchements et alertes d'incohérences." },
+];
+document.getElementById('features-grid').innerHTML = features.map(f => `
+  <div class="bg-white rounded-card shadow-card p-6">
+    <i data-lucide="${f.icon}" class="w-8 h-8 text-gold mb-4"></i>
+    <h3 class="font-semibold text-forest mb-2">${f.title}</h3>
+    <p class="text-sm text-slateink/70">${f.desc}</p>
+  </div>`).join('');
+
+const faqs = [
+  ["SÛR-FONCIER délivre-t-il des titres fonciers ?", "Non. La plateforme est un outil privé de gestion documentaire et de traçabilité. Elle ne remplace pas les autorités compétentes."],
+  ["Qu'est-ce que l'identifiant SFB ?", "Un identifiant interne unique généré par la plateforme (ex. SFB-BJ-CO-000001). Il ne remplace jamais le numéro officiel de parcelle (NUP), qui n'est affiché que lorsqu'il est vérifié."],
+  ["Mes documents sont-ils accessibles publiquement ?", "Non. Le QR Code n'expose que les informations publiables du dossier : statut, vérifications, historique public. Documents confidentiels, données personnelles et informations financières restent protégés."],
+  ["Peut-on modifier l'historique d'une parcelle ?", "Non. L'historique est append-only : un événement validé ne peut être ni supprimé ni modifié. Toute correction crée un nouvel événement qui référence le précédent."],
+  ["Comment les professionnels sont-ils contrôlés ?", "Chaque profil professionnel est vérifié par l'administration. Un démarcheur ne peut ni certifier une propriété, ni modifier un titre officiel, ni valider une mutation."],
+];
+document.getElementById('faq-list').innerHTML = faqs.map(([q,a]) => `
+  <details class="bg-mist border border-fog rounded-card p-5 cursor-pointer">
+    <summary class="font-medium text-forest">${q}</summary>
+    <p class="mt-3 text-sm text-slateink/70">${a}</p>
+  </details>`).join('');
+
+const pricing = [
+  { icon: "file-plus", name: "Ouverture de passeport", price: "5 000 – 15 000 FCFA", desc: "Création du passeport numérique parcellaire avec identifiant SFB unique et dossier documentaire." },
+  { icon: "search-check", name: "Audit documentaire", price: "20 000 – 35 000 FCFA", desc: "Vérification complète des pièces du dossier par l'équipe de conformité." },
+  { icon: "map-pinned", name: "Visite documentée", price: "15 000 – 30 000 FCFA", desc: "Visite de terrain avec rapport horodaté et preuves attachées au dossier." },
+  { icon: "user-check", name: "Abonnement propriétaire", price: "30 000 – 60 000 FCFA / an", desc: "Accès annuel au coffre documentaire, aux notifications et à l'historique complet." },
+  { icon: "briefcase", name: "Abonnement professionnel", price: "10 000 – 30 000 FCFA / mois", desc: "Espace dédié géomètre, notaire ou agent immobilier avec gestion des mandats." },
+];
+document.getElementById('pricing-grid').innerHTML = pricing.map(p => `
+  <div class="bg-white rounded-card shadow-card p-6 flex flex-col">
+    <i data-lucide="${p.icon}" class="w-7 h-7 text-gold mb-4"></i>
+    <h3 class="font-semibold text-forest">${p.name}</h3>
+    <p class="text-2xl font-bold text-forest my-3">${p.price}</p>
+    <p class="text-sm text-slateink/70 flex-1">${p.desc}</p>
+    <button onclick="showView('contact')" class="mt-5 py-2.5 rounded-card border border-forest text-forest text-sm hover:bg-fog">Demander ce service</button>
+  </div>`).join('');
+
+const pros = [
+  { icon: "handshake", title: "Démarcheur / Agent immobilier", desc: "Deux catégories distinctes : apporteur de contacts et agent immobilier réglementé. Gestion des mandats, visites programmées, rapports. Un démarcheur ne peut jamais certifier une propriété, modifier un titre ou valider une mutation." },
+  { icon: "ruler", title: "Géomètre", desc: "Missions attribuées, import de données géographiques, dépôt de plans et rapports, historique des interventions, signature professionnelle selon les mécanismes juridiquement reconnus." },
+  { icon: "scale", title: "Notaire & Juriste", desc: "Gestion des dossiers confiés, consultation des documents autorisés, dépôt d'actes et de rapports. Aucun acte réservé aux professionnels habilités n'est automatisé ou simulé." },
+  { icon: "landmark", title: "Espace institutionnel", desc: "Portail séparé, désactivé par défaut, activable uniquement par convention et habilitation officielle. Aucune connexion institutionnelle n'est présentée comme réelle sans accord formel." },
+  { icon: "home", title: "Propriétaire & Acquéreur", desc: "Enregistrement des parcelles, passeports numériques, coffre documentaire, mandataires, accès temporaires partagés, signalements et notifications." },
+  { icon: "shield", title: "Administration & Conformité", desc: "Back-office complet : gestion des rôles, vérification des profils, contrôle documentaire, journaux d'audit, validation à plusieurs niveaux des actions sensibles." },
+];
+document.getElementById('pros-grid').innerHTML = pros.map(p => `
+  <div class="bg-white rounded-card shadow-card p-6 flex gap-5">
+    <i data-lucide="${p.icon}" class="w-8 h-8 text-gold shrink-0"></i>
+    <div>
+      <h3 class="font-semibold text-forest mb-2">${p.title}</h3>
+      <p class="text-sm text-slateink/70">${p.desc}</p>
+    </div>
+  </div>`).join('');
+
+/* ---------- Vérification QR (démo) ---------- */
+function verifyQR(e) {
+  e.preventDefault();
+  const ref = document.getElementById('qr-input').value.trim().toUpperCase();
+  const err = document.getElementById('qr-error');
+  const ok = document.getElementById('qr-result');
+  err.classList.add('hidden'); ok.classList.add('hidden');
+  if (!/^SFB-BJ-[A-Z]{2}-\d{6}$/.test(ref)) {
+    err.textContent = "Format invalide. Format attendu : SFB-BJ-XX-000000";
+    err.classList.remove('hidden'); return;
+  }
+  // Démo : dossier d'exemple. En production : requête Supabase sur qr_tokens + parcels + events publiés.
+  document.getElementById('qr-ref').textContent = ref;
+  const rows = [
+    ["Localisation", "Commune de Cotonou, quartier Fidjrossè (publiable)"],
+    ["Statut du dossier", "Declared — dossier déclaré"],
+    ["Statut documentaire", "Sous contrôle documentaire"],
+    ["Dernière intervention", "Visite de terrain — 12/12/2026"],
+    ["Contrôles disponibles", "Audit documentaire : planifié"],
+    ["Événements publiables", "6 événements visibles"],
+  ];
+  document.getElementById('qr-details').innerHTML = rows.map(([k,v]) =>
+    `<tr><td class="py-2.5 pr-4 text-slateink/60">${k}</td><td class="py-2.5 font-medium text-forest">${v}</td></tr>`).join('');
+  ok.classList.remove('hidden');
+  lucide.createIcons();
+}
+
+/* ---------- Formulaires (démo) ---------- */
+function fakeLogin(e) { e.preventDefault(); alert("Démo : la connexion réelle sera implémentée avec Supabase Auth (MFA pour les comptes sensibles)."); }
+function fakeRegister(e) { e.preventDefault(); document.getElementById('register-ok').classList.remove('hidden'); e.target.reset(); }
+function sendContact(e) { e.preventDefault(); document.getElementById('contact-ok').classList.remove('hidden'); e.target.reset(); }
+
+lucide.createIcons();
+</script>
+</body>
+</html>
